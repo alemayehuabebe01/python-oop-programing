@@ -1,6 +1,8 @@
 # from bankaccount import BankAccount
 # from shopinglist import ShoppingList , Product
 # from shape import Circle
+from abc import ABC, abstractmethod
+import math
 
 
 # c1 = Circle(20,"black",3,(2,4))
@@ -43,28 +45,68 @@
 
 # acc1.checkbalance()
 
-class A:
-    def __init__(self):
-         self.x = 10
+# class A:
+#     def __init__(self):
+#          self.x = 10
         
-class B(A):
-    def __init__(self):
-        super().__init__()
-        self.w = 20
+# class B(A):
+#     def __init__(self):
+#         super().__init__()
+#         self.w = 20
 
 
-class C(A):
-    def __init__(self):
-        super().__init__()
-        self.y = 40
+# class C(A):
+#     def __init__(self):
+#         super().__init__()
+#         self.y = 40
 
-class D(B,C):
-    def __init__(self):
-        super().__init__()
+# class D(B,C):
+#     def __init__(self):
+#         super().__init__()
     
-d1 = D()
+# d1 = D()
 
-print(d1.x, d1.y,d1.w)
+# print(d1.x, d1.y,d1.w)
+class Shape:
+    def __init__(self, color):
+        self.color = color
+    
+    @abstractmethod
+    def area(self):
+        # raise NotImplementedError(f"area method is not defined for {self.__class__.__name__}")
+        pass
+    def get_color(self):
+        return self.color
+        
+        
+class Circle(Shape):
+    def __init__(self, color, radius):
+        super().__init__(color)
+        self.radius = radius
+    def area(self):
+        return math.pi * self.radius **2
+        
+
+class Rectangle(Shape):
+    def __init__(self, color, width,height):
+        super().__init__(color)
+        self.width  = width
+        self.height = height
+    def area(self):
+        return self.width * self.height
+        
+
+c1 = Circle("Black", 3) 
+r1 = Rectangle(2,3,"blue")
+
+print(f"Area {c1.area()}")
+print(f"Area {r1.area()}")
+
+
+
+
+
+        
 
 
  
