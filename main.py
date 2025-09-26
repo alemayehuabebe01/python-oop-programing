@@ -1,7 +1,7 @@
 # from bankaccount import BankAccount
 # from shopinglist import ShoppingList , Product
 # from shape import Circle
-from abc import ABC, abstractmethod
+# from abc import ABC, abstractmethod
 import math
 
 
@@ -67,40 +67,70 @@ import math
 # d1 = D()
 
 # print(d1.x, d1.y,d1.w)
-class Shape:
-    def __init__(self, color):
-        self.color = color
+# class Shape:
+#     def __init__(self, color):
+#         self.color = color
     
-    @abstractmethod
-    def area(self):
-        # raise NotImplementedError(f"area method is not defined for {self.__class__.__name__}")
-        pass
-    def get_color(self):
-        return self.color
+#     @abstractmethod
+#     def area(self):
+#         # raise NotImplementedError(f"area method is not defined for {self.__class__.__name__}")
+#         pass
+#     def get_color(self):
+#         return self.color
         
         
-class Circle(Shape):
-    def __init__(self, color, radius):
-        super().__init__(color)
-        self.radius = radius
-    def area(self):
-        return math.pi * self.radius **2
-        
-
-class Rectangle(Shape):
-    def __init__(self, color, width,height):
-        super().__init__(color)
-        self.width  = width
-        self.height = height
-    def area(self):
-        return self.width * self.height
+# class Circle(Shape):
+#     def __init__(self, color, radius):
+#         super().__init__(color)
+#         self.radius = radius
+#     def area(self):
+#         return math.pi * self.radius **2
         
 
-c1 = Circle("Black", 3) 
-r1 = Rectangle(2,3,"blue")
+# class Rectangle(Shape):
+#     def __init__(self, color, width,height):
+#         super().__init__(color)
+#         self.width  = width
+#         self.height = height
+#     def area(self):
+#         return self.width * self.height
+        
 
-print(f"Area {c1.area()}")
-print(f"Area {r1.area()}")
+# c1 = Circle("Black", 3) 
+# r1 = Rectangle(2,3,"blue")
+
+# print(f"Area {c1.area()}")
+# print(f"Area {r1.area()}")
+
+class BankAccount:
+    
+    interest_rate = 1.5
+    popultion = 0
+    def __init__(self,number,holder,balance):
+        self.number = number
+        self.holder = holder
+        self.balance = balance
+        BankAccount.popultion += 1
+        
+    def calculate_interset_rate(self):
+        interest = self.balance * BankAccount.interest_rate
+        return interest
+    
+    
+        
+        
+acc1 = BankAccount(123,"Alemayehu",20)
+acc2 = BankAccount(123,"Tomas",23)
+
+
+print(acc1.calculate_interset_rate())
+print(acc2.calculate_interset_rate())
+print(BankAccount.popultion)
+
+
+
+        
+
 
 
 
